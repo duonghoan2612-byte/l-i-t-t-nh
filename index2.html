@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Của Beo</title>
+
+<!-- Swiper CSS cho slider xu hướng -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+  }
+
+  /* ===================== HEADER ===================== */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 40px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .logo {
+    font-size: 35px;
+    font-weight: 900;
+    flex: 1;
+  }
+
+  .menu-header {
+    width: 300px;
+    text-align: right;
+  }
+
+  .menu-header a {
+    margin-left: 25px;
+    font-size: 22px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #000;
+    cursor: pointer;
+  }
+
+  /* ===================== PRODUCT CARDS ===================== */
+  .products {
+    padding: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  .card:hover {
+    transform: scale(1.05);
+  }
+
+  .card img {
+    width: 100%;
+    border-radius: 12px;
+    height: 250px;
+    object-fit: cover;
+  }
+
+  .card h3 {
+    margin: 12px 0 5px;
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  /* ===================== POPUP ===================== */
+  .popup {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+
+  .popup-box {
+    width: 380px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    animation: fadeIn 0.25s;
+  }
+
+  @keyframes fadeIn {
+    from {opacity:0; transform: scale(0.85);}
+    to {opacity:1; transform: scale(1);}
+  }
+
+  .popup-box h2 { text-align:center; }
+  .popup-box select, .popup-box button, .popup-box input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid #bbb;
+  }
+
+  .add-cart {
+    background: #6f14ac;
+    color: white;
+    font-weight: 700;
+    border: none;
+  }
+
+  .next-btn {
+    background: #444;
+    color: #fff;
+    border: none;
+  }
+
+  /* ===================== LOGIN ===================== */
+  #login-popup .popup-box {
+    width: 380px;
+  }
+
+  .login-method {
+    margin-top: 12px;
+    background: #eee;
+    padding: 12px;
+    text-align: center;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    padding: 45px 20px;
+    background: #6f14ac;
+    color: #fff;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  /* ===================== SLIDER XU HƯỚNG ===================== */
+  .swiper {
+    width: 100%;
+    padding: 20px 0;
+  }
+
+  .swiper-slide img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    color: #6f14ac;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== LOGIN POPUP ===================== -->
+<div id="login-popup" class="popup">
+  <div class="popup-box">
+    <h2>Đăng Nhập</h2>
+    <input type="text" placeholder="Tài khoản">
+    <input type="password" placeholder="Mật khẩu">
+    <div class="login-method">Đăng nhập bằng Facebook</div>
+    <div class="login-method">Đăng nhập bằng Email</div>
+    <button class="next-btn" onclick="closeLogin()">Đóng</button>
+  </div>
+</div>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="logo"> CUSTOM MANG CÁ TÍNH RIÊNG</div>
+  <div class="menu-header">
+    <a>Giỏ hàng của bạn</a>
+    <a onclick="openLogin()">Đăng nhập</a>
+  </div>
+</header>
+
+<!-- ===================== PRODUCT SECTION ===================== -->
+<section class="products">
+ <div class="card" onclick="window.location.href='tui-vai.html'">
+  <img src="https://cf.shopee.vn/file/728ed8395281136151b737bb5d1a04b4">
+  <h3>TÚI VẢI</h3>
+  <p>Thiết kế theo ý bạn</p>
+</div>
+
+<!-- Tương tự với các sản phẩm khác -->
+
+
+  <div class="card" onclick="openProduct('Khăn')">
+    <img src="https://tse3.mm.bing.net/th/id/OIP.eCOYZDdm-FHg6Jcp16M6qQAAAA">
+    <h3>KHĂN</h3>
+    <p>Thiết kế theo ý bạn</p>
+  </div>
+
+  <div class="card" onclick="openProduct('Tất')">
+    <img src="https://cf.shopee.vn/file/e6f3e4244a6b20a578300023f0458154">
+    <h3>TẤT</h3>
+    <p>Thiết kế theo ý bạn</p>
+  </div>
+
+  <div class="card" onclick="openProduct('Áo phông')">
+    <img src="https://down-vn.img.susercontent.com/file/18e32978f46350820581cee0087eff52">
+    <h3>ÁO PHÔNG</h3>
+    <p>Thiết kế theo ý bạn</p>
+  </div>
+
+  <div class="card" onclick="openProduct('Cốc sứ')">
+    <img src="https://quatangphuthinh.com/wp-content/uploads/2022/11/Ly-Su-Qua-Tang-35.jpg">
+    <h3>CỐC SỨ</h3>
+    <p>Thiết kế theo ý bạn</p>
+  </div>
+
+  <div class="card" onclick="openProduct('Bình nước')">
+    <img src="https://quatanggams.com/wp-content/uploads/2021/08/binh-gi%E1%BB%AF-nhi%E1%BB%87t-67.jpg">
+    <h3>BÌNH NƯỚC</h3>
+    <p>Thiết kế theo ý bạn</p>
+  </div>
+</section>
+
+<!-- ===================== SLIDER XU HƯỚNG ===================== -->
+<footer>Xu Hướng Mới Nhất</footer>
+
+<div class="swiper mySwiper">
+  <div class="swiper-wrapper">
+  <div class="swiper-slide"><img src="https://quatanggams.com/wp-content/uploads/2021/08/binh-gi%E1%BB%AF-nhi%E1%BB%87t-67.jpg"></div>
+  <div class="swiper-slide"><img src="https://quatanggams.com/wp-content/uploads/2021/08/binh-gi%E1%BB%AF-nhi%E1%BB%87t-67.jpg"></div>
+  <div class="swiper-slide"><img src="https://quatanggams.com/wp-content/uploads/2021/08/binh-gi%E1%BB%AF-nhi%E1%BB%87t-67.jpg"></div>
+  <div class="swiper-slide"><img src="https://quatanggams.com/wp-content/uploads/2021/08/binh-gi%E1%BB%AF-nhi%E1%BB%87t-67.jpg"></div>
+  <div class="swiper-slide"><img src="https://quatanggams.com/wp-content/uploads/2021/08/binh-gi%E1%BB%AF-nhi%E1%BB%87t-67.jpg"></div>
+  <div class="swiper-slide"><img src="https://quatanggams.com/wp-content/uploads/2021/08/binh-gi%E1%BB%AF-nhi%E1%BB%87t-67.jpg"></div>
+  
+  <div class="swiper-slide"><img src="https://quatangphuthinh.com/wp-content/uploads/2022/11/Ly-Su-Qua-Tang-35.jpg"></div>
+  <div class="swiper-slide"><img src="https://quatangphuthinh.com/wp-content/uploads/2022/11/Ly-Su-Qua-Tang-35.jpg"></div>
+  <div class="swiper-slide"><img src="https://quatangphuthinh.com/wp-content/uploads/2022/11/Ly-Su-Qua-Tang-35.jpg"></div>
+  <div class="swiper-slide"><img src="https://quatangphuthinh.com/wp-content/uploads/2022/11/Ly-Su-Qua-Tang-35.jpg"></div>
+  <div class="swiper-slide"><img src="https://quatangphuthinh.com/wp-content/uploads/2022/11/Ly-Su-Qua-Tang-35.jpg"></div>
+  <div class="swiper-slide"><img src="https://quatangphuthinh.com/wp-content/uploads/2022/11/Ly-Su-Qua-Tang-35.jpg"></div>
+</div>
+
+  <!-- Nút điều hướng -->
+  <div class="swiper-button-next"></div>
+  <div class="swiper-button-prev"></div>
+</div>
+
+<!-- ===================== POPUP SẢN PHẨM ===================== -->
+<div id="product-popup" class="popup">
+  <div class="popup-box">
+    <h2 id="product-title"></h2>
+    <select>
+      <option>Chọn Size</option>
+      <option>S</option>
+      <option>M</option>
+      <option>L</option>
+      <option>XL</option>
+    </select>
+    <select>
+      <option>Chọn Màu</option>
+      <option>Đỏ</option>
+      <option>Đen</option>
+      <option>Trắng</option>
+      <option>Xanh</option>
+    </select>
+    <button class="add-cart">Thêm vào giỏ hàng</button>
+    <button class="next-btn" onclick="closeProduct()">Tiếp theo</button>
+  </div>
+</div>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+  function openLogin() { document.getElementById("login-popup").style.display = "flex"; }
+  function closeLogin() { document.getElementById("login-popup").style.display = "none"; }
+  function openProduct(name) {
+    document.getElementById("product-title").innerText = name;
+    document.getElementById("product-popup").style.display = "flex";
+  }
+  function closeProduct() { document.getElementById("product-popup").style.display = "none"; }
+
+  window.onclick = function(e) {
+    if (e.target.classList.contains("popup")) e.target.style.display = "none";
+  }
+
+  // Khởi tạo slider Swiper
+  const swiper = new Swiper(".mySwiper", {
+  slidesPerView: 6,
+  slidesPerGroup: 6,
+  spaceBetween: 10,
+  loop: false,  // 🔹 tắt loop
+  navigation: {
+    nextEl: ".swiper-button-next",
+    prevEl: ".swiper-button-prev",
+  },
+});
+</script>
+
+</body>
+</html>
